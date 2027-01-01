@@ -184,3 +184,116 @@ if(ch){saveH(h);renderH();}
 },800);
 updateFolderLabel();renderH();
 </script></body></html>
+<body>
+<div id="splash"><div class="sp-logo"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><div class="sp-title">Media Saver Pro</div><div class="sp-sub">Memuat engine internal...</div><div class="sp-bar"><div class="sp-fill"></div></div></div>
+<div class="wrap">
+<div class="top-card">
+<div class="hdr"><div class="hdr-l"><div class="logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><div><h1>Media Saver Pro</h1><p id="hdrVer">TikTok &amp; YouTube • v2.2</p></div></div><button class="menu-btn" onclick="toggleDrawer()"><svg id="menuArrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button></div>
+<div class="tabs"><div class="tab act" id="tabTT" onclick="setPlat('tt')">TikTok</div><div class="tab" id="tabYT" onclick="setPlat('yt')">YouTube / Shorts</div></div>
+<div class="box"><input id="u" placeholder="Tempel link video TikTok..."><button class="ibtn" onclick="u.value=''"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><button class="ibtn" onclick="pst()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+<button class="btn" id="fb" onclick="go()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Proses Tautan</button>
+<div class="st" id="st"></div>
+<div class="res" id="rb">
+<div class="meta"><img id="im" referrerpolicy="no-referrer"><div><div class="ttl" id="tt"></div><div class="aut" id="au"></div></div></div>
+<select id="ql"><option value="hdplus">Video HD+ (1080p • H.264 MP4)</option><option value="hd">Video HD (720p • H.264 MP4)</option><option value="750p">Video 750p (Menengah)</option><option value="360p">Video 360p (Hemat Kuota)</option><option value="144p">Video 144p (Data Minimum)</option><option value="mp3">Audio MP3 (192kbps)</option></select>
+<button class="dl" id="dlBtn" onclick="dl()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download Sekarang</button>
+</div>
+</div>
+<div class="hist-card">
+<div class="hist-hdr"><span>Riwayat Download</span><button class="clr-h" onclick="clrH()">Bersihkan List</button></div>
+<div class="hist-list" id="hl"></div>
+<button class="open-dir-btn" onclick="pickDir()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span id="dirLbl">Pilih Folder: Download</span></button>
+</div>
+</div>
+<div class="drawer-bg" id="dBg" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+<div class="d-hdr"><strong style="font-size:15px;color:#06b6d4">Menu Aplikasi</strong><button class="ibtn" onclick="closeDrawer()">✕</button></div>
+<div class="d-tabs"><div class="d-tab act" id="dt1" onclick="showTab(1)">Setting</div><div class="d-tab" id="dt2" onclick="showTab(2)">Donasi</div><div class="d-tab" id="dt3" onclick="showTab(3)">Tentang</div></div>
+<div class="d-body" id="p1">
+<div class="s-card"><div class="s-row"><div><div class="s-t">Update Aplikasi Otomatis</div><div class="s-d">Cek rilis baru dari GitHub developer</div></div><label class="sw"><input type="checkbox" id="chkUpd" checked onchange="toggleUpd(this.checked)"><span class="sl"></span></label></div><button class="s-btn" onclick="if(window.AndroidBridge)AndroidBridge.checkUpdateNow()">Cek Pembaruan Sekarang</button></div>
+<div class="s-card"><div class="s-row"><div><div class="s-t">Pengaturan Latar Belakang</div><div class="s-d" id="batSt">Izinkan tanpa batas baterai agar download panjang tetap berjalan.</div></div><label class="sw"><input type="checkbox" id="chkBat" onchange="onBatSwitch(this)"><span class="sl"></span></label></div></div>
+<div class="s-card"><div class="s-row"><div><div class="s-t">Izin Penyimpanan</div><div class="s-d" id="strSt">Akses penyimpanan penuh memori internal &amp; SD.</div></div><label class="sw"><input type="checkbox" id="chkStr" onchange="onStrSwitch(this)"><span class="sl"></span></label></div></div>
+<div class="s-card"><div class="s-t">Pemeliharaan Engine</div><div class="s-d">Perbarui mesin yt-dlp internal atau bersihkan sisa cache.</div><button class="s-btn" onclick="if(window.AndroidBridge)AndroidBridge.updateYtDlpEngine()">Update Engine yt-dlp</button><button class="s-btn" style="color:#f87171" onclick="if(window.AndroidBridge)AndroidBridge.clearTempCache()">Bersihkan Cache Sementara</button></div>
+</div>
+<div class="d-body" id="p2" style="display:none">
+<div class="s-card" style="text-align:center"><div class="s-t">Dukung Pengembangan (QRIS)</div><div class="s-d">Ketuk gambar QRIS untuk memperbesar atau simpan ke galeri HP Anda</div><img src="qris.jpg" class="qris-img" onclick="qrModal.style.display='flex'" alt="QRIS"><button class="s-btn" onclick="if(window.AndroidBridge)AndroidBridge.saveQrisToGallery()">Simpan QRIS ke Galeri</button></div>
+<div class="s-card"><div class="s-t" style="margin-bottom:6px">Daftar Donatur</div><div id="donorList"><div class="s-d">Memuat daftar donatur...</div></div></div>
+</div>
+<div class="d-body" id="p3" style="display:none">
+<div class="s-card"><div class="s-t">Tentang Media Saver Pro</div><div class="s-d">Versi <b id="aboutVer">2.2</b> (Release)<br>Aplikasi pengunduh video &amp; audio TikTok serta YouTube mandiri dengan engine internal <b>yt-dlp + FFmpeg</b> tanpa bergantung server luar.</div></div>
+<div class="s-card"><div class="s-t">Support Info</div><div class="s-d">Developer: <b>Crisna Arbani</b><br>GitHub Repo: <b>crisnaarbani-ship-it / Aplikasi_saya</b><br>Pembaruan dirilis otomatis melalui GitHub Releases.</div></div>
+<div class="s-card"><div class="s-t">Cara Penggunaan</div><div class="s-d">1. Pilih tab <b>TikTok</b> atau <b>YouTube / Shorts</b>.<br>2. Tempel tautan video lalu tekan <b>Proses Tautan</b>.<br>3. Pilih kualitas (144p - HD+ atau MP3) lalu tekan <b>Download Sekarang</b>.<br>4. Gunakan tombol bawah untuk mengganti folder penyimpanan.</div></div>
+</div>
+</div>
+<div class="modal" id="delModal"><div class="m-box"><h3 style="color:#f87171">Hapus File Permanen?</h3><p id="delText"></p><div class="m-btns"><button style="background:#1e293b;color:#e2e8f0" onclick="closeDel()">Batal</button><button style="background:#ef4444;color:#fff" onclick="confirmDel()">Hapus Permanen</button></div></div></div>
+<div class="modal" id="updModal"><div class="m-box"><h3 style="color:#06b6d4" id="updTitle">Update Tersedia!</h3><p id="updNotes"></p><div class="m-btns"><button style="background:#1e293b;color:#e2e8f0" onclick="updModal.style.display='none'">Nanti</button><button style="background:#10b981;color:#fff" id="updGo">Update Sekarang</button></div></div></div>
+<div class="modal" id="qrModal" onclick="this.style.display='none'"><div class="m-box"><h3 style="color:#06b6d4">QRIS Resmi DANA Bisnis</h3><img src="qris.jpg" style="width:100%;max-height:62vh;object-fit:contain;border-radius:12px;margin:8px 0" alt="QRIS Full"><p>Scan lewat DANA, GoPay, OVO, ShopeePay, atau Mobile Banking apa saja. Ketuk untuk menutup.</p></div></div>
+<script>
+let M=null,delIdx=-1,PLAT='tt',dlLock=false;
+const DONOR_URL=atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2NyaXNuYWFyYmFuaS1zaGlwLWl0L0FwbGlrYXNpX3NheWEvbWFpbi9kb25vcnMuanNvbg==");
+function onEngineReady(){const sp=document.getElementById("splash");if(sp)sp.classList.add("hide")}
+setTimeout(onEngineReady,2000);
+function toggleDrawer(){drawer.classList.contains("open")?closeDrawer():openDrawer()}
+function openDrawer(){refreshPermStatus();loadDonors();dBg.classList.add("open");drawer.classList.add("open");menuArrow.classList.add("down")}
+function closeDrawer(){dBg.classList.remove("open");drawer.classList.remove("open");menuArrow.classList.remove("down")}
+function showTab(n){[1,2,3].forEach(i=>{document.getElementById("dt"+i).classList.toggle("act",i===n);document.getElementById("p"+i).style.display=i===n?"flex":"none";})}
+function toggleUpd(v){if(window.AndroidBridge&&AndroidBridge.setAutoUpdate)AndroidBridge.setAutoUpdate(v)}
+function onBatSwitch(el){if(window.AndroidBridge)AndroidBridge.openBatterySettings();setTimeout(refreshPermStatus,400)}
+function onStrSwitch(el){if(window.AndroidBridge)AndroidBridge.openStorageSettings();setTimeout(refreshPermStatus,400)}
+function showAppUpdate(ver,notes,url){updTitle.innerText="Update v"+ver+" Tersedia!";updNotes.innerText=notes;updGo.onclick=()=>{updModal.style.display="none";if(window.AndroidBridge)AndroidBridge.installApkUrl(url);};updModal.style.display="flex"}
+function syncVersion(){if(window.AndroidBridge&&AndroidBridge.getAppVersion){const v=AndroidBridge.getAppVersion();hdrVer.innerText="TikTok & YouTube • v"+v;aboutVer.innerText=v;}}
+function refreshPermStatus(){
+if(!window.AndroidBridge)return;
+if(AndroidBridge.getAutoUpdate)chkUpd.checked=AndroidBridge.getAutoUpdate();
+if(AndroidBridge.isBatteryIgnored){const b=AndroidBridge.isBatteryIgnored();chkBat.checked=b;batSt.innerHTML=b?"<b style='color:#10b981'>Aktif</b> • Bebas batasan baterai":"<b style='color:#f59e0b'>Nonaktif</b> • Geser untuk izinkan";}
+if(AndroidBridge.isStorageGranted){const s=AndroidBridge.isStorageGranted();chkStr.checked=s;strSt.innerHTML=s?"<b style='color:#10b981'>Aktif</b> • Izin penyimpanan penuh":"<b style='color:#f59e0b'>Nonaktif</b> • Geser untuk izinkan";}
+}
+async function loadDonors(){
+try{
+const r=await fetch(DONOR_URL+"?t="+Date.now()),arr=await r.json();
+if(Array.isArray(arr)&&arr.length){donorList.innerHTML=arr.map(x=>'<div class="s-d" style="padding:6px 0;border-bottom:1px solid #1e293b">⭐ <b>'+x.name+'</b>'+(x.note?' — '+x.note:'')+'</div>').join('');}
+else{donorList.innerHTML='<div class="s-d">Belum ada donatur — jadilah pendukung pertama pengembangan aplikasi ini.</div>';}
+}catch(e){donorList.innerHTML='<div class="s-d">Belum ada donatur tercatat.</div>';}
+}
+function setPlat(m){PLAT=m;tabTT.classList.toggle("act",m==='tt');tabYT.classList.toggle("act",m==='yt');u.placeholder=m==='tt'?"Tempel link video TikTok...":"Tempel link YouTube atau Shorts...";st.innerText="";rb.style.display="none";}
+async function pst(){try{u.value=await navigator.clipboard.readText()}catch(e){st.innerText="Tempel manual"}}
+function go(){const v=u.value.trim();if(!v){st.innerText="Masukkan link terlebih dahulu";return}st.innerText="";rb.style.display="none";fb.disabled=true;fb.innerText="Mengekstrak info...";if(window.AndroidBridge&&AndroidBridge.fetchMediaInfo)AndroidBridge.fetchMediaInfo(v);else{fb.disabled=false;fb.innerText="Proses Tautan";}}
+function onMediaInfo(raw){fb.disabled=false;fb.innerText="Proses Tautan";try{const d=JSON.parse(raw);M={url:u.value.trim(),id:d.id,title:d.title,author:d.author};im.src=d.thumb||"";tt.innerText=d.title;au.innerText=d.author;rb.style.display="block";}catch(e){st.innerText="Gagal membaca metadata"}}
+function onMediaError(err){fb.disabled=false;fb.innerText="Proses Tautan";st.innerText="Gagal memproses tautan. Periksa koneksi atau link."}
+function getH(){return JSON.parse(localStorage.getItem('tk_hist')||'[]')}
+function saveH(h){localStorage.setItem('tk_hist',JSON.stringify(h.slice(0,50)))}
+function dl(){
+if(!M||dlLock)return;
+const q=ql.value,ext=q==='mp3'?'.mp3':'.mp4',prefix=M.url.includes('youtu')?'YT_':'TT_',fn=prefix+q.toUpperCase()+"_"+M.id+ext;
+const h=getH(),existing=h.find(x=>x.fn===fn&&!x.err);
+if(existing){st.innerText=!existing.done?"File ini sedang dalam antrean unduhan!":"File ini sudah pernah diunduh (lihat riwayat).";return;}
+dlLock=true;dlBtn.disabled=true;setTimeout(()=>{dlLock=false;dlBtn.disabled=false;},1200);st.innerText="";
+const taskId="t_"+Date.now(),curDir=(window.AndroidBridge&&AndroidBridge.getSavedFolder)?AndroidBridge.getSavedFolder():"Download";
+if(window.AndroidBridge&&AndroidBridge.startEngineDownload)AndroidBridge.startEngineDownload(taskId,M.url,q,fn);
+h.unshift({taskId,dlId:-1,fn,dir:curDir,q:q.toUpperCase(),done:false,pct:0,szTxt:"Menyiapkan...",time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+saveH(h);renderH();
+}
+function pickDir(){if(window.AndroidBridge&&AndroidBridge.pickDownloadFolder)AndroidBridge.pickDownloadFolder()}
+function updateFolderLabel(){if(window.AndroidBridge&&AndroidBridge.getSavedFolder)dirLbl.innerText="Pilih Folder: "+AndroidBridge.getSavedFolder();}
+function openLoc(){if(window.AndroidBridge)AndroidBridge.openFileLocation()}
+function askDel(i){delIdx=i;const h=getH();if(!h[i])return;delText.innerText='Hapus permanen "'+h[i].fn+'" dari HP?';delModal.style.display='flex'}
+function closeDel(){delModal.style.display='none';delIdx=-1}
+function confirmDel(){const h=getH();if(delIdx>=0&&h[delIdx]){const x=h[delIdx];if(window.AndroidBridge&&AndroidBridge.deletePermanentFile)AndroidBridge.deletePermanentFile(-1,x.fn,x.dir||"Download");h.splice(delIdx,1);saveH(h);renderH();}closeDel();}
+function clrH(){localStorage.removeItem('tk_hist');renderH()}
+function renderH(){
+const h=getH();if(!h.length){hl.innerHTML='<div style="text-align:center;color:#64748b;font-size:12px;margin:auto">Belum ada riwayat unduhan</div>';return}
+hl.innerHTML=h.map((x,i)=>{
+const pct=x.pct||0;
+const bar=!x.done?'<div class="p-wrap"><div class="p-bar"><div class="p-fill" style="width:'+Math.max(8,pct)+'%"></div></div><div class="p-txt"><span>'+(x.szTxt||"Memproses...")+'</span><span>'+pct+'%</span></div></div>':'';
+const stTxt=x.err?'<span style="color:#f87171">'+x.szTxt+'</span>':(!x.done?'<span style="color:#06b6d4">Mengunduh</span>':'<span style="color:#10b981">Selesai</span>');
+return '<div class="h-item"><div class="h-info" onclick="openLoc()"><div class="h-name">'+x.fn+'</div><div class="h-sub">'+x.q+' • '+x.time+' • '+stTxt+'</div>'+bar+'</div><div class="h-acts"><button class="act-btn" onclick="openLoc()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></button><button class="act-btn del-btn" onclick="askDel('+i+')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></div>';
+}).join('');
+}
+setInterval(()=>{
+if(!window.AndroidBridge||!AndroidBridge.getTaskProgress)return;
+const h=getH();let ch=false;
+h.forEach(x=>{if(!x.done&&x.taskId){const raw=AndroidBridge.getTaskProgress(x.taskId).split("|");const st=parseInt(raw[0]),np=parseInt(raw[1]),msg=raw[2]||"";if(st===1){x.done=true;x.pct=100;x.szTxt="Selesai";ch=true;}else if(st===2){x.done=true;x.err=true;x.szTxt=msg;ch=true;}else if(x.pct!==np||x.szTxt!==msg){x.pct=np;x.szTxt=msg;ch=true;}}});
+if(ch){saveH(h);renderH();}
+},800);
+syncVersion();updateFolderLabel();renderH();
+</script></body></html>

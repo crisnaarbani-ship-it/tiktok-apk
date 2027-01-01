@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "2.1",
-  "changelog": "Fitur baru: Kunci antrean anti-dobel, Slide Menu, Auto-Update GitHub, Pengaturan Latar Belakang & Izin Penyimpanan.",
+  "versionCode": 5,
+  "versionName": "2.2",
+  "changelog": "Pembaruan v2.2: QRIS resmi DANA Bisnis, Daftar Donatur dinamis, Sakelar On/Off Setting, Animasi panah menu, dan Versi otomatis.",
   "apkUrl": ""
 }

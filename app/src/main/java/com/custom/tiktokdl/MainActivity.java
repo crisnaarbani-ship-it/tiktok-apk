@@ -148,6 +148,14 @@ public class MainActivity extends Activity {
         return null;
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) {
+            webView.evaluateJavascript("if(window.refreshPermStatus)refreshPermStatus();", null);
+        }
+    }
+
     public void saveFolder(String path, String uriStr) {
         if (path == null || path.trim().isEmpty()) path = "Download";
         path = path.replaceAll("^/+|/+$", "");
@@ -227,6 +235,31 @@ public class MainActivity extends Activity {
     public static class WebAppInterface {
         MainActivity act;
         WebAppInterface(MainActivity a) { act = a; }
+
+        @JavascriptInterface
+        public String getAppVersion() {
+            try { return act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionName; }
+            catch (Exception e) { return "2.2"; }
+        }
+
+        @JavascriptInterface
+        public void saveQrisToGallery() {
+            new Thread(() -> {
+                try {
+                    File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
+                    if (!dir.exists()) dir.mkdirs();
+                    File out = new File(dir, "QRIS_Donasi_MediaSaver.jpg");
+                    try (InputStream in = act.getAssets().open("qris.jpg"); OutputStream os = new FileOutputStream(out)) {
+                        byte[] buf = new byte[8192]; int len;
+                        while ((len = in.read(buf)) > 0) os.write(buf, 0, len);
+                    }
+                    MediaScannerConnection.scanFile(act, new String[]{out.getAbsolutePath()}, null, null);
+                    act.runOnUiThread(() -> Toast.makeText(act, "QRIS tersimpan di Pictures/QRIS_Donasi_MediaSaver.jpg", Toast.LENGTH_LONG).show());
+                } catch (Exception e) {
+                    act.runOnUiThread(() -> Toast.makeText(act, "Gagal menyimpan QRIS", Toast.LENGTH_SHORT).show());
+                }
+            }).start();
+        }
 
         @JavascriptInterface public boolean getAutoUpdate() { return act.getSharedPreferences("tk_prefs", Context.MODE_PRIVATE).getBoolean("auto_update", true); }
         @JavascriptInterface public void setAutoUpdate(boolean v) { act.getSharedPreferences("tk_prefs", Context.MODE_PRIVATE).edit().putBoolean("auto_update", v).apply(); }
